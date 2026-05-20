@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechVision 2025 – Sự kiện Công nghệ</title>
+ 
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+ 
+  <style>
+    /* ══════════════════════════════════════
+       TOKENS
+    ══════════════════════════════════════ */
+    :root {
+      --ink:       #05070f;
+      --surface:   #0d1117;
+      --card-bg:   #141920;
+      --line:      rgba(255,255,255,.08);
+      --neon:      #00e5ff;
+      --neon2:     #ff5caa;
+      --gold:      #f5c542;
+      --text:      #e2e8f0;
+      --muted:     #7c8a99;
+      --radius:    14px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+ 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+ 
+    /* ── Typography helpers ── */
+    h1,h2,h3,h4,h5 { font-family: var(--font-head); }
+    .neon  { color: var(--neon); }
+    .neon2 { color: var(--neon2); }
+    .gold  { color: var(--gold); }
+ 
+    /* ── Grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      opacity: .35;
+    }
+ 
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .site-nav {
+      background: rgba(13,17,23,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: .75rem 0;
+      position: sticky; top: 0; z-index: 1030;
+      transition: background .3s;
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -.3px;
+    }
+    .nav-logo span { color: var(--neon); }
+    .navbar-nav .nav-link {
+      color: var(--muted) !important;
+      font-size: .88rem;
+      font-weight: 500;
+      transition: color .2s;
+      padding: .4rem .85rem !important;
+    }
+    .navbar-nav .nav-link:hover { color: #fff !important; }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,.6)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+    .btn-nav {
+      background: var(--neon);
+      color: var(--ink) !important;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .82rem;
+      padding: .4rem 1.1rem;
+      border: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-nav:hover { opacity: .88; transform: translateY(-1px); }
+ 
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 5rem 0 4rem;
+    }
+ 
+    /* Grid-line background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+ 
+    /* Glow orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .orb-1 { width: 560px; height: 560px; background: rgba(0,229,255,.12); top:-120px; left:-160px; }
+    .orb-2 { width: 420px; height: 420px; background: rgba(255,92,170,.10); bottom:-80px; right:-100px; }
+ 
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(0,229,255,.08);
+      border: 1px solid rgba(0,229,255,.25);
+      border-radius: 50px;
+      padding: .3rem 1rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--neon);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow i { font-size: .9rem; }
+ 
+    .hero-title {
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .highlight {
+  background: linear-gradient(90deg, var(--neon), var(--neon2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* fallback */
+}
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .9rem; color: var(--muted);
+    }
+    .hero-meta-item i { color: var(--neon); font-size: 1rem; }
+ 
+    .btn-hero-primary {
+      background: var(--neon);
+      color: var(--ink);
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      padding: .85rem 2rem;
+      font-size: 1rem;
+      transition: box-shadow .2s, transform .15s;
+      box-shadow: 0 0 24px rgba(0,229,255,.35);
+    }
+    .btn-hero-primary:hover {
+      box-shadow: 0 0 36px rgba(0,229,255,.55);
+      transform: translateY(-2px);
+      color: var(--ink);
+    }
+    .btn-hero-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,.25);
+      border-radius: 50px;
+      padding: .85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-hero-ghost:hover {
+      border-color: rgba(255,255,255,.6);
+      background: rgba(255,255,255,.05);
+      color: #fff;
+    }
+ 
+    /* Countdown */
+    .countdown {
+      display: flex; gap: .75rem;
+      margin-top: 2.5rem;
+    }
+    .count-box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: .8rem 1rem;
+      text-align: center;
+      min-width: 70px;
+    }
+    .count-num {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      color: var(--neon);
+      line-height: 1;
+    }
+    .count-label { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: .2rem; }
+ 
+    /* Hero image card */
+    .hero-img-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.5), 0 0 0 1px rgba(0,229,255,.08);
+    }
+    .hero-img-card img { width: 100%; display: block; }
+    .hero-img-badge {
+      background: rgba(13,17,23,.85);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      padding: .75rem 1rem;
+    }
+ 
+    /* ══════════════════════════════════════
+       SECTION HELPERS
+    ══════════════════════════════════════ */
+    .section { padding: 5rem 0; position: relative; }
+    .section-alt { background: rgba(255,255,255,.02); }
+    .section-label {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      color: #fff; letter-spacing: -.5px;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; }
+ 
+    /* Divider */
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      opacity: .25;
+      border: none;
+      margin: 0;
+    }
+ 
+    /* ══════════════════════════════════════
+       STATS BAR
+    ══════════════════════════════════════ */
+    .stats-bar {
+      background: var(--card-bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-num span { color: var(--neon); }
+    .stat-desc { font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+ 
+    /* ══════════════════════════════════════
+       HIGHLIGHTS / FEATURES
+    ══════════════════════════════════════ */
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      height: 100%;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon), var(--neon2));
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .feature-card:hover {
+      border-color: rgba(0,229,255,.3);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+    .feature-card:hover::before { opacity: 1; }
+ 
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .feature-card h5 { font-size: 1.05rem; color: #fff; margin-bottom: .5rem; }
+    .feature-card p  { font-size: .87rem; color: var(--muted); line-height: 1.7; margin: 0; }
+ 
+    /* ══════════════════════════════════════
+       CAROUSEL (diễn giả)
+    ══════════════════════════════════════ */
+    .speaker-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .speaker-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.4);
+    }
+    .speaker-img {
+      width: 100%; aspect-ratio: 1;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter .3s;
+    }
+    .speaker-card:hover .speaker-img { filter: grayscale(0); }
+    .speaker-info { padding: 1.1rem 1.2rem; }
+    .speaker-name { font-size: 1rem; color: #fff; margin-bottom: .2rem; }
+    .speaker-role { font-size: .8rem; color: var(--neon); font-weight: 500; }
+    .speaker-company { font-size: .78rem; color: var(--muted); }
+ 
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 44px; height: 44px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      top: 50%; transform: translateY(-50%);
+      opacity: 1;
+    }
+    .carousel-control-prev { left: -20px; }
+    .carousel-control-next { right: -20px; }
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon { width: 18px; height: 18px; }
+ 
+    /* ══════════════════════════════════════
+       SCHEDULE / TIMELINE
+    ══════════════════════════════════════ */
+    .schedule-tabs .nav-link {
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .45rem 1.25rem;
+      transition: all .2s;
+    }
+    .schedule-tabs .nav-link.active,
+    .schedule-tabs .nav-link:hover {
+      background: var(--neon);
+      border-color: var(--neon);
+      color: var(--ink);
+    }
+ 
+    .sched-item {
+      display: flex; gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: .75rem;
+      transition: border-color .2s, transform .2s;
+      align-items: flex-start;
+    }
+    .sched-item:hover {
+      border-color: rgba(0,229,255,.25);
+      transform: translateX(4px);
+    }
+    .sched-time {
+      min-width: 80px;
+      font-family: var(--font-head);
+      font-size: .88rem;
+      color: var(--neon);
+      padding-top: .1rem;
+    }
+    .sched-body { flex: 1; }
+    .sched-title { font-size: .97rem; color: #fff; font-weight: 600; margin-bottom: .2rem; }
+    .sched-speaker { font-size: .8rem; color: var(--muted); }
+    .sched-badge {
+      font-size: .68rem; font-weight: 700;
+      border-radius: 50px;
+      padding: .2rem .65rem;
+    }
+    .sched-item.featured { border-color: rgba(0,229,255,.3); background: rgba(0,229,255,.04); }
+ 
+    /* ══════════════════════════════════════
+       TICKET CARDS
+    ══════════════════════════════════════ */
+    .ticket-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2rem;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .ticket-card:hover { transform: translateY(-5px); box-shadow: 0 20px 48px rgba(0,0,0,.4); }
+    .ticket-card.featured {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 1px var(--neon), 0 20px 48px rgba(0,229,255,.15);
+    }
+    .ticket-card.featured::before {
+      content: 'PHỔ BIẾN NHẤT';
+      position: absolute; top: 16px; right: -28px;
+      background: var(--neon); color: var(--ink);
+      font-size: .65rem; font-weight: 800; letter-spacing: .08em;
+      padding: .3rem 2.5rem;
+      transform: rotate(35deg);
+    }
+    .ticket-type { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+    .ticket-price {
+      font-family: var(--font-head);
+      font-size: 2.8rem; color: #fff; line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .ticket-price sup { font-size: 1.2rem; vertical-align: top; padding-top: .5rem; color: var(--muted); }
+    .ticket-period { font-size: .8rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .ticket-features { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+    .ticket-features li {
+      font-size: .87rem; color: var(--muted);
+      padding: .4rem 0;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .ticket-features li:last-child { border: none; }
+    .ticket-features li i { color: var(--neon); }
+    .ticket-features li.off { opacity: .4; }
+    .ticket-features li.off i { color: var(--muted); }
+    .btn-ticket {
+      width: 100%; border-radius: 10px;
+      font-weight: 700; font-size: .9rem;
+      padding: .75rem;
+      border: 1.5px solid rgba(255,255,255,.15);
+      background: transparent; color: #fff;
+      transition: all .2s;
+    }
+    .btn-ticket:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .btn-ticket-neon {
+      background: var(--neon); border-color: var(--neon); color: var(--ink);
+      box-shadow: 0 0 20px rgba(0,229,255,.3);
+    }
+    .btn-ticket-neon:hover {
+      background: #00cfea; border-color: #00cfea; color: var(--ink);
+      box-shadow: 0 0 32px rgba(0,229,255,.5);
+    }
+ 
+    /* ══════════════════════════════════════
+       REGISTER FORM
+    ══════════════════════════════════════ */
+    .form-section {
+      background: linear-gradient(135deg, rgba(0,229,255,.05) 0%, rgba(255,92,170,.05) 100%);
+      border-top: 1px solid var(--line);
+    }
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+    }
+    .form-label {
+      font-size: .8rem; font-weight: 600;
+      color: var(--text);
+      letter-spacing: .04em; text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .form-control, .form-select {
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: .9rem;
+      padding: .65rem 1rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control::placeholder { color: var(--muted); }
+    .form-control:focus, .form-select:focus {
+      background: rgba(255,255,255,.06);
+      border-color: var(--neon);
+      box-shadow: 0 0 0 3px rgba(0,229,255,.12);
+      color: var(--text);
+      outline: none;
+    }
+    .form-select option { background: var(--card-bg); }
+    .form-check-label { font-size: .85rem; color: var(--muted); }
+    .form-check-input:checked { background-color: var(--neon); border-color: var(--neon); }
+    .btn-submit {
+      background: linear-gradient(90deg, var(--neon), #00b8d4);
+      border: none; color: var(--ink);
+      font-weight: 700; font-size: 1rem;
+      border-radius: 12px; padding: .85rem;
+      width: 100%;
+      box-shadow: 0 6px 24px rgba(0,229,255,.3);
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-submit:hover {
+      opacity: .92; transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0,229,255,.45);
+      color: var(--ink);
+    }
+    .invalid-feedback { font-size: .78rem; }
+ 
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    .site-footer {
+      background: var(--ink);
+      border-top: 1px solid var(--line);
+      padding: 3rem 0 2rem;
+    }
+    .footer-brand { font-family: var(--font-head); font-size: 1.4rem; color: #fff; }
+    .footer-brand span { color: var(--neon); }
+    .footer-tagline { font-size: .85rem; color: var(--muted); margin-top: .4rem; max-width: 280px; line-height: 1.6; }
+    .footer-link { font-size: .85rem; color: var(--muted); text-decoration: none; display: block; margin-bottom: .45rem; transition: color .2s; }
+    .footer-link:hover { color: var(--neon); }
+    .footer-head { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 1rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      display: grid; place-items: center;
+      font-size: 1rem;
+      transition: border-color .2s, color .2s, background .2s;
+      text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,229,255,.07); }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.2); text-align: center; padding-top: 2rem; border-top: 1px solid var(--line); margin-top: 2.5rem; }
+ 
+    /* ══════════════════════════════════════
+       MODAL
+    ══════════════════════════════════════ */
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--text);
+    }
+    .modal-header { border-color: var(--line); }
+    .modal-footer { border-color: var(--line); }
+    .btn-close-white { filter: invert(1); }
+ 
+    /* ══════════════════════════════════════
+       SCROLL-REVEAL ANIMATIONS
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+ 
+    /* ══════════════════════════════════════
+       TOAST
+    ══════════════════════════════════════ */
+    .toast-container { z-index: 1100; }
+    #regToast { background: #0a2a1f; border: 1px solid rgba(0,229,255,.3); border-radius: 12px; }
+ 
+    /* ══════════════════════════════════════
+       MISC
+    ══════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: #2a3340; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+  </style>
+</head>
+<body>
+ 
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="site-nav navbar navbar-expand-lg">
+  <div class="container">
+    <a class="nav-logo" href="#">Tech<span>Vision</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#highlights">Điểm nổi bật</a></li>
+        <li class="nav-item"><a class="nav-link" href="#speakers">Diễn giả</a></li>
+        <li class="nav-item"><a class="nav-link" href="#schedule">Lịch trình</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tickets">Vé</a></li>
+        <li class="nav-item"><a class="nav-link" href="#register">Đăng ký</a></li>
+      </ul>
+      <div class="d-flex gap-2 mt-2 mt-lg-0">
+        <a href="#register" class="btn btn-nav">Đăng ký ngay</a>
+      </div>
+    </div>
+  </div>
+</nav>
+ 
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <!-- Left -->
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">
+          <i class="bi bi-lightning-charge-fill"></i> 15 – 16 Tháng 11, 2025 · Hà Nội
+        </div>
+        <h1 class="hero-title">
+          Tương lai<br>công nghệ<br>
+          <span class="highlight">bắt đầu từ đây</span>
+        </h1>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><i class="bi bi-geo-alt-fill"></i> Trung tâm Hội nghị Quốc gia</div>
+          <div class="hero-meta-item"><i class="bi bi-people-fill"></i> 2,000+ người tham dự</div>
+          <div class="hero-meta-item"><i class="bi bi-mic-fill"></i> 30+ diễn giả</div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#register" class="btn btn-hero-primary">
+            <i class="bi bi-ticket-perforated me-2"></i>Đăng ký tham dự
+          </a>
+          <button class="btn btn-hero-ghost" data-bs-toggle="modal" data-bs-target="#videoModal">
+            <i class="bi bi-play-circle me-2"></i>Xem video
+          </button>
+        </div>
+        <!-- Countdown -->
+        <div class="countdown">
+          <div class="count-box"><div class="count-num" id="cDays">00</div><div class="count-label">Ngày</div></div>
+          <div class="count-box"><div class="count-num" id="cHours">00</div><div class="count-label">Giờ</div></div>
+          <div class="count-box"><div class="count-num" id="cMins">00</div><div class="count-label">Phút</div></div>
+          <div class="count-box"><div class="count-num" id="cSecs">00</div><div class="count-label">Giây</div></div>
+        </div>
+      </div>
+      <!-- Right -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&q=85" alt="TechVision Conference"/>
+          <div class="p-3 d-flex justify-content-between align-items-center">
+            <div class="hero-img-badge d-flex align-items-center gap-3">
+              <div class="d-flex" style="margin-left:.3rem;">
+                <img src="https://i.pravatar.cc/28?img=1" class="rounded-circle border border-dark" style="width:28px;height:28px;margin-left:-8px;" alt="">
+                <img src="https://i.pravatar.cc/28?img=2" class="rounded-circle border border-dark" style="width:28px;height:28px;margin-left:-8px;" alt="">
+                <img src="https://i.pravatar.cc/28?img=3" class="rounded-circle border border-dark" style="width:28px;height:28px;margin-left:-8px;" alt="">
+              </div>
+              <div>
+                <div style="font-size:.8rem;color:#fff;font-weight:600;">2,000+ đã đăng ký</div>
+                <div class="stars" style="color:#f59e0b;font-size:.7rem;">★★★★★ <span style="color:var(--muted);font-size:.72rem;">4.9 / 5</span></div>
+              </div>
+            </div>
+            <div class="text-end">
+              <div style="font-size:.7rem;color:var(--muted);">Vé còn lại</div>
+              <div style="font-family:var(--font-head);color:var(--neon);font-size:1.2rem;">127</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3 stat-item reveal"><div class="stat-num">30<span>+</span></div><div class="stat-desc">Diễn giả hàng đầu</div></div>
+      <div class="col-6 col-md-3 stat-item reveal reveal-delay-1"><div class="stat-num">2<span>K+</span></div><div class="stat-desc">Người tham dự</div></div>
+      <div class="col-6 col-md-3 stat-item reveal reveal-delay-2"><div class="stat-num">48<span>h</span></div><div class="stat-desc">Nội dung chuyên sâu</div></div>
+      <div class="col-6 col-md-3 stat-item reveal reveal-delay-3"><div class="stat-num">15<span>+</span></div><div class="stat-desc">Đối tác chiến lược</div></div>
+    </div>
+  </div>
+</div>
+ 
+<hr class="glow-line"/>
+ 
+<!-- ═══════════════════════════════ HIGHLIGHTS ═══════════════════════════════ -->
+<section class="section" id="highlights">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Điểm nổi bật</span>
+      <h2 class="section-title">Tại sao bạn không thể bỏ lỡ?</h2>
+      <p class="section-sub mx-auto">TechVision 2025 mang đến những trải nghiệm độc đáo, kết nối chuyên gia và cập nhật xu hướng công nghệ mới nhất.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(0,229,255,.1);color:var(--neon);"><i class="bi bi-cpu"></i></div>
+          <h5>AI & Machine Learning</h5>
+          <p>Cập nhật trực tiếp từ các kỹ sư Google, Meta, Anthropic về mô hình ngôn ngữ lớn và ứng dụng thực tế.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,92,170,.1);color:var(--neon2);"><i class="bi bi-shield-check"></i></div>
+          <h5>Bảo mật & Blockchain</h5>
+          <p>Workshop thực hành về an toàn thông tin, Web3 và ứng dụng blockchain trong doanh nghiệp hiện đại.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,197,66,.1);color:var(--gold);"><i class="bi bi-rocket-takeoff"></i></div>
+          <h5>Startup Pitching</h5>
+          <p>Sân khấu dành cho 20 startup tiềm năng nhất Đông Nam Á trình bày trước hội đồng nhà đầu tư uy tín.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(0,229,255,.1);color:var(--neon);"><i class="bi bi-people"></i></div>
+          <h5>Networking Lounge</h5>
+          <p>Khu vực kết nối chuyên biệt với hệ thống matching thông minh giúp bạn gặp đúng người cần gặp.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,92,170,.1);color:var(--neon2);"><i class="bi bi-laptop"></i></div>
+          <h5>Hackathon 24 giờ</h5>
+          <p>Cuộc thi lập trình xuyên đêm với giải thưởng tổng trị giá 500 triệu đồng và cơ hội gặp nhà đầu tư.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,197,66,.1);color:var(--gold);"><i class="bi bi-award"></i></div>
+          <h5>Tech Awards 2025</h5>
+          <p>Lễ trao giải vinh danh những cá nhân và tổ chức có đóng góp xuất sắc cho hệ sinh thái công nghệ Việt Nam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="glow-line"/>
+ 
+<!-- ═══════════════════════════════ SPEAKERS CAROUSEL ═══════════════════════════════ -->
+<section class="section section-alt" id="speakers">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Diễn giả</span>
+      <h2 class="section-title">Gặp gỡ những tên tuổi hàng đầu</h2>
+      <p class="section-sub mx-auto">Những chuyên gia, nhà sáng lập và nhà lãnh đạo công nghệ từ Silicon Valley đến Đông Nam Á.</p>
+    </div>
+ 
+    <!-- Bootstrap Carousel -->
+    <div id="speakerCarousel" class="carousel slide px-4" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row g-4">
+            <div class="col-6 col-md-3"><div class="speaker-card reveal">
+              <img src="https://i.pravatar.cc/300?img=11" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Dr. Minh Trần</div>
+                <div class="speaker-role">AI Research Lead</div>
+                <div class="speaker-company">Google DeepMind</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3"><div class="speaker-card reveal reveal-delay-1">
+              <img src="https://i.pravatar.cc/300?img=5" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Sara Kim</div>
+                <div class="speaker-role">CTO & Co-founder</div>
+                <div class="speaker-company">NovaTech SEA</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3 d-none d-md-block"><div class="speaker-card reveal reveal-delay-2">
+              <img src="https://i.pravatar.cc/300?img=33" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Lê Quang Huy</div>
+                <div class="speaker-role">Head of Security</div>
+                <div class="speaker-company">VNG Corporation</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3 d-none d-md-block"><div class="speaker-card reveal reveal-delay-3">
+              <img src="https://i.pravatar.cc/300?img=47" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Linh Nguyễn</div>
+                <div class="speaker-role">Partner</div>
+                <div class="speaker-company">Sequoia SEA</div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row g-4">
+            <div class="col-6 col-md-3"><div class="speaker-card">
+              <img src="https://i.pravatar.cc/300?img=60" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Jason Park</div>
+                <div class="speaker-role">VP Engineering</div>
+                <div class="speaker-company">Grab</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3"><div class="speaker-card">
+              <img src="https://i.pravatar.cc/300?img=20" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Phạm Thu Hà</div>
+                <div class="speaker-role">CEO</div>
+                <div class="speaker-company">AI Ventures VN</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3 d-none d-md-block"><div class="speaker-card">
+              <img src="https://i.pravatar.cc/300?img=68" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Carlos Mena</div>
+                <div class="speaker-role">Blockchain Lead</div>
+                <div class="speaker-company">Binance Labs</div>
+              </div>
+            </div></div>
+            <div class="col-6 col-md-3 d-none d-md-block"><div class="speaker-card">
+              <img src="https://i.pravatar.cc/300?img=25" alt="" class="speaker-img"/>
+              <div class="speaker-info">
+                <div class="speaker-name">Trần Việt Anh</div>
+                <div class="speaker-role">CTO</div>
+                <div class="speaker-company">MoMo</div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#speakerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#speakerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+ 
+<hr class="glow-line"/>
+ 
+<!-- ═══════════════════════════════ SCHEDULE ═══════════════════════════════ -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Lịch trình</span>
+      <h2 class="section-title">Chương trình chi tiết</h2>
+    </div>
+    <!-- Tabs -->
+    <ul class="nav schedule-tabs justify-content-center gap-2 mb-4 reveal" id="schedTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#day1">Ngày 1 – 15/11</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#day2">Ngày 2 – 16/11</button></li>
+    </ul>
+    <div class="tab-content">
+      <!-- Day 1 -->
+      <div class="tab-pane fade show active" id="day1">
+        <div class="sched-item featured reveal">
+          <div class="sched-time">08:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Đón tiếp & Check-in</div>
+            <div class="sched-speaker"><i class="bi bi-geo-alt me-1"></i>Sảnh chính – Tầng 1</div>
+          </div>
+          <span class="sched-badge badge bg-primary bg-opacity-25 text-primary">Chung</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-1">
+          <div class="sched-time">09:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Phát biểu khai mạc: "Tầm nhìn Công nghệ 2030"</div>
+            <div class="sched-speaker">Dr. Minh Trần – Google DeepMind</div>
+          </div>
+          <span class="sched-badge badge bg-warning bg-opacity-25 text-warning">Keynote</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-2">
+          <div class="sched-time">10:30</div>
+          <div class="sched-body">
+            <div class="sched-title">Panel: Ứng dụng AI Generative trong doanh nghiệp Việt</div>
+            <div class="sched-speaker">Sara Kim, Lê Quang Huy, Linh Nguyễn</div>
+          </div>
+          <span class="sched-badge badge bg-info bg-opacity-25 text-info">Panel</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-3">
+          <div class="sched-time">13:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Nghỉ trưa & Networking Lounge</div>
+            <div class="sched-speaker"><i class="bi bi-geo-alt me-1"></i>Khu triển lãm – Tầng 2</div>
+          </div>
+          <span class="sched-badge badge bg-secondary bg-opacity-25 text-secondary">Nghỉ</span>
+        </div>
+        <div class="sched-item reveal">
+          <div class="sched-time">14:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Workshop: Xây dựng RAG System với LangChain</div>
+            <div class="sched-speaker">Jason Park – Grab (Giới hạn 60 người)</div>
+          </div>
+          <span class="sched-badge badge bg-success bg-opacity-25 text-success">Workshop</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-1">
+          <div class="sched-time">17:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Bắt đầu Hackathon 24h</div>
+            <div class="sched-speaker">Chủ đề: "AI for Social Good"</div>
+          </div>
+          <span class="sched-badge badge bg-danger bg-opacity-25 text-danger">Hackathon</span>
+        </div>
+      </div>
+      <!-- Day 2 -->
+      <div class="tab-pane fade" id="day2">
+        <div class="sched-item featured reveal">
+          <div class="sched-time">09:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Keynote: "Web3 và tương lai tài chính phi tập trung"</div>
+            <div class="sched-speaker">Carlos Mena – Binance Labs</div>
+          </div>
+          <span class="sched-badge badge bg-warning bg-opacity-25 text-warning">Keynote</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-1">
+          <div class="sched-time">10:30</div>
+          <div class="sched-body">
+            <div class="sched-title">Startup Pitching – Vòng chung kết</div>
+            <div class="sched-speaker">20 startup tranh tài, giải thưởng 200 triệu đồng</div>
+          </div>
+          <span class="sched-badge badge bg-info bg-opacity-25 text-info">Pitching</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-2">
+          <div class="sched-time">14:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Trao giải Hackathon & Tech Awards 2025</div>
+            <div class="sched-speaker">Sân khấu chính – Tầng 1</div>
+          </div>
+          <span class="sched-badge badge bg-warning bg-opacity-25 text-warning">Gala</span>
+        </div>
+        <div class="sched-item reveal reveal-delay-3">
+          <div class="sched-time">17:00</div>
+          <div class="sched-body">
+            <div class="sched-title">Tiệc bế mạc & After-party</div>
+            <div class="sched-speaker">Sky Lounge – Tầng 12</div>
+          </div>
+          <span class="sched-badge badge bg-secondary bg-opacity-25 text-secondary">Party</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="glow-line"/>
+ 
+<!-- ═══════════════════════════════ TICKETS ═══════════════════════════════ -->
+<section class="section section-alt" id="tickets">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="section-label">Vé tham dự</span>
+      <h2 class="section-title">Chọn loại vé phù hợp</h2>
+      <p class="section-sub mx-auto">Ưu đãi Early Bird giảm 30% kết thúc <strong style="color:var(--neon);">31/08/2025</strong></p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <!-- Standard -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+        <div class="ticket-card">
+          <div class="ticket-type">Standard</div>
+          <div class="ticket-price"><sup>₫</sup>990<span style="font-size:1.2rem;color:var(--muted);">K</span></div>
+          <div class="ticket-period">/ người · 2 ngày</div>
+          <ul class="ticket-features">
+            <li><i class="bi bi-check-circle-fill"></i> Tham dự toàn bộ keynote</li>
+            <li><i class="bi bi-check-circle-fill"></i> Khu triển lãm công nghệ</li>
+            <li><i class="bi bi-check-circle-fill"></i> Networking Lounge</li>
+            <li><i class="bi bi-check-circle-fill"></i> Bữa trưa 2 ngày</li>
+            <li class="off"><i class="bi bi-x-circle-fill"></i> Workshop chuyên sâu</li>
+            <li class="off"><i class="bi bi-x-circle-fill"></i> After-party VIP</li>
+          </ul>
+          <button class="btn btn-ticket" onclick="selectTicket('Standard – 990K')">Chọn vé này</button>
+        </div>
+      </div>
+      <!-- Pro (Featured) -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+        <div class="ticket-card featured">
+          <div class="ticket-type" style="color:var(--neon);">Pro</div>
+          <div class="ticket-price"><sup>₫</sup>2.5<span style="font-size:1.2rem;color:var(--muted);">M</span></div>
+          <div class="ticket-period">/ người · 2 ngày</div>
+          <ul class="ticket-features">
+            <li><i class="bi bi-check-circle-fill"></i> Tất cả quyền lợi Standard</li>
+            <li><i class="bi bi-check-circle-fill"></i> Workshop chuyên sâu (3 buổi)</li>
+            <li><i class="bi bi-check-circle-fill"></i> 1-on-1 với diễn giả</li>
+            <li><i class="bi bi-check-circle-fill"></i> Kỷ yếu & tài liệu độc quyền</li>
+            <li><i class="bi bi-check-circle-fill"></i> After-party VIP</li>
+            <li><i class="bi bi-check-circle-fill"></i> Chứng chỉ tham dự có giá trị</li>
+          </ul>
+          <button class="btn btn-ticket btn-ticket-neon" onclick="selectTicket('Pro – 2.5M')">Chọn vé này</button>
+        </div>
+      </div>
+      <!-- Enterprise -->
+      <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+        <div class="ticket-card">
+          <div class="ticket-type">Enterprise</div>
+          <div class="ticket-price" style="font-size:2rem;padding-top:.3rem;">Liên hệ</div>
+          <div class="ticket-period">/ nhóm từ 5 người</div>
+          <ul class="ticket-features">
+            <li><i class="bi bi-check-circle-fill"></i> Tất cả quyền lợi Pro</li>
+            <li><i class="bi bi-check-circle-fill"></i> Gian hàng triển lãm riêng</li>
+            <li><i class="bi bi-check-circle-fill"></i> Logo trên tài liệu sự kiện</li>
+            <li><i class="bi bi-check-circle-fill"></i> Phiên giới thiệu doanh nghiệp</li>
+            <li><i class="bi bi-check-circle-fill"></i> Phòng họp riêng 2 ngày</li>
+            <li><i class="bi bi-check-circle-fill"></i> Hỗ trợ chuyên biệt 24/7</li>
+          </ul>
+          <button class="btn btn-ticket" onclick="selectTicket('Enterprise')">Liên hệ ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="glow-line"/>
+ 
+<!-- ═══════════════════════════════ REGISTER FORM ═══════════════════════════════ -->
+<section class="section form-section" id="register">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5 reveal">
+          <span class="section-label">Đăng ký</span>
+          <h2 class="section-title">Giữ chỗ của bạn ngay hôm nay</h2>
+          <p class="section-sub mx-auto">Chỉ còn <strong style="color:var(--neon);">127 vé</strong> – đừng để lỡ cơ hội tham dự sự kiện công nghệ lớn nhất năm 2025.</p>
+        </div>
+        <div class="form-card reveal">
+          <form id="regForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">Họ và tên *</label>
+                <input type="text" class="form-control" id="regName" placeholder="Nguyễn Văn A" required/>
+                <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" id="regEmail" placeholder="ban@example.com" required/>
+                <div class="invalid-feedback">Email không hợp lệ.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Số điện thoại</label>
+                <input type="tel" class="form-control" id="regPhone" placeholder="0901 234 567"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Công ty / Tổ chức</label>
+                <input type="text" class="form-control" id="regCompany" placeholder="Tên công ty của bạn"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Loại vé *</label>
+                <select class="form-select" id="regTicket" required>
+                  <option value="">Chọn loại vé…</option>
+                  <option value="standard">Standard – 990,000₫</option>
+                  <option value="pro">Pro – 2,500,000₫</option>
+                  <option value="enterprise">Enterprise – Liên hệ</option>
+                </select>
+                <div class="invalid-feedback">Vui lòng chọn loại vé.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Lĩnh vực quan tâm</label>
+                <select class="form-select" id="regTrack">
+                  <option value="">Chọn lĩnh vực…</option>
+                  <option>AI & Machine Learning</option>
+                  <option>Blockchain & Web3</option>
+                  <option>Startup & Đầu tư</option>
+                  <option>Bảo mật thông tin</option>
+                  <option>Cloud & DevOps</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Ghi chú / Yêu cầu đặc biệt</label>
+                <textarea class="form-control" id="regNote" rows="3" placeholder="Bạn muốn gặp gỡ ai? Có yêu cầu chế độ ăn đặc biệt?"></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="regTerms" required/>
+                  <label class="form-check-label" for="regTerms">
+                    Tôi đồng ý với <a href="#" style="color:var(--neon);">điều khoản sử dụng</a> và <a href="#" style="color:var(--neon);">chính sách bảo mật</a> *
+                  </label>
+                  <div class="invalid-feedback">Bạn cần đồng ý điều khoản để tiếp tục.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-submit mt-2">
+                  <i class="bi bi-ticket-perforated me-2"></i>Hoàn tất đăng ký
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Tech<span>Vision</span> 2025</div>
+        <p class="footer-tagline">Sự kiện công nghệ thường niên lớn nhất Việt Nam – nơi ý tưởng gặp gỡ hành động.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="footer-head">Sự kiện</div>
+        <a href="#highlights" class="footer-link">Điểm nổi bật</a>
+        <a href="#speakers" class="footer-link">Diễn giả</a>
+        <a href="#schedule" class="footer-link">Lịch trình</a>
+        <a href="#tickets" class="footer-link">Mua vé</a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="footer-head">Thông tin</div>
+        <a href="#" class="footer-link">FAQ</a>
+        <a href="#" class="footer-link">Chính sách hoàn vé</a>
+        <a href="#" class="footer-link">Tài trợ</a>
+        <a href="#" class="footer-link">Liên hệ</a>
+      </div>
+      <div class="col-md-4 col-lg-4">
+        <div class="footer-head">Địa điểm</div>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7;">
+          <i class="bi bi-geo-alt-fill me-1" style="color:var(--neon);"></i>
+          Trung tâm Hội nghị Quốc gia<br>
+          1 Đ. Phạm Hùng, Mỹ Đình, Hà Nội<br><br>
+          <i class="bi bi-envelope-fill me-1" style="color:var(--neon);"></i> contact@techvision.vn<br>
+          <i class="bi bi-telephone-fill me-1" style="color:var(--neon);"></i> 1900 1234
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2025 TechVision Conference. Bảo lưu mọi quyền. | Bài Lab 24 – Bootstrap Landing Page</div>
+  </div>
+</footer>
+ 
+<!-- ═══════════════════════════════ VIDEO MODAL ═══════════════════════════════ -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title" style="color:#fff;font-family:var(--font-head);">TechVision 2024 Highlights</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-3">
+        <div style="background:linear-gradient(135deg,#0d1117,#141920);border-radius:12px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);">
+          <div style="width:72px;height:72px;background:rgba(0,229,255,.15);border:2px solid var(--neon);border-radius:50%;display:grid;place-items:center;margin-bottom:1rem;cursor:pointer;">
+            <i class="bi bi-play-fill" style="color:var(--neon);font-size:1.8rem;margin-left:4px;"></i>
+          </div>
+          <p style="color:var(--muted);font-size:.9rem;">(Video sẽ phát tại đây – minh họa UI)</p>
+          <p style="color:rgba(255,255,255,.25);font-size:.75rem;">TechVision 2024 · 3 phút 42 giây</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════════════════════ SUCCESS MODAL ═══════════════════════════════ -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <div style="width:72px;height:72px;background:rgba(0,229,255,.1);border-radius:50%;display:grid;place-items:center;margin:0 auto 1.25rem;">
+        <i class="bi bi-check-circle-fill" style="color:var(--neon);font-size:2rem;"></i>
+      </div>
+      <h4 style="color:#fff;margin-bottom:.75rem;">Đăng ký thành công! 🎉</h4>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">
+        Cảm ơn bạn đã đăng ký tham dự <strong style="color:var(--neon);">TechVision 2025</strong>.<br>
+        Chúng tôi sẽ gửi xác nhận và hướng dẫn thanh toán qua email trong vòng 24 giờ.
+      </p>
+      <button class="btn btn-submit mt-3" data-bs-dismiss="modal" style="max-width:220px;margin:0 auto;">Tuyệt vời!</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+<script>
+/* ══════════════════ COUNTDOWN ══════════════════ */
+const eventDate = new Date('2025-11-15T09:00:00');
+function updateCountdown() {
+  const diff = eventDate - new Date();
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 864e5);
+  const h = Math.floor((diff % 864e5) / 36e5);
+  const m = Math.floor((diff % 36e5) / 6e4);
+  const s = Math.floor((diff % 6e4) / 1e3);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('cDays').textContent  = pad(d);
+  document.getElementById('cHours').textContent = pad(h);
+  document.getElementById('cMins').textContent  = pad(m);
+  document.getElementById('cSecs').textContent  = pad(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+ 
+/* ══════════════════ SCROLL REVEAL ══════════════════ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+ 
+/* ══════════════════ FORM ══════════════════ */
+document.getElementById('regForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!this.checkValidity()) { this.classList.add('was-validated'); return; }
+  const btn = this.querySelector('.btn-submit');
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang xử lý…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="bi bi-ticket-perforated me-2"></i>Hoàn tất đăng ký';
+    btn.disabled = false;
+    this.reset(); this.classList.remove('was-validated');
+    new bootstrap.Modal(document.getElementById('successModal')).show();
+  }, 1800);
+});
+ 
+/* ══════════════════ TICKET SELECT SHORTCUT ══════════════════ */
+function selectTicket(type) {
+  const map = {'Standard – 990K':'standard','Pro – 2.5M':'pro','Enterprise':'enterprise'};
+  const sel = document.getElementById('regTicket');
+  sel.value = map[type] || '';
+  document.getElementById('register').scrollIntoView({ behavior:'smooth' });
+}
+ 
+/* ══════════════════ NAVBAR ACTIVE ON SCROLL ══════════════════ */
+const sections = document.querySelectorAll('section[id], div[id="home"]');
+const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active', 'text-white'));
+      const active = document.querySelector(`.navbar-nav a[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: .4 });
+sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
+ 
